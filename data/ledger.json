@@ -190,5 +190,53 @@
         "verdict": "观望"
       }
     ]
+  },
+  {
+    "date": "2026-11-29",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "603358",
+        "name": "华达科技",
+        "price": 18.98,
+        "score": 22,
+        "verdict": "卖出"
+      },
+      {
+        "code": "000027",
+        "name": "深圳能源",
+        "price": 6.38,
+        "score": 62,
+        "verdict": "观望"
+      },
+      {
+        "code": "002714",
+        "name": "牧原股份",
+        "price": 42.95,
+        "score": 38,
+        "verdict": "观望"
+      },
+      {
+        "code": "300663",
+        "name": "科蓝软件",
+        "price": 6.64,
+        "score": 18,
+        "verdict": "卖出"
+      },
+      {
+        "code": "300324",
+        "name": "旋极信息",
+        "price": 6.05,
+        "score": 20,
+        "verdict": "卖出"
+      },
+      {
+        "code": "688371",
+        "name": "菲沃泰",
+        "price": 18.4,
+        "score": 25,
+        "verdict": "卖出"
+      }
+    ]
   }
 ]
