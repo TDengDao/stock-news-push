@@ -238,5 +238,53 @@
         "verdict": "卖出"
       }
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "002261",
+        "name": "拓维信息",
+        "price": 23.06,
+        "score": 35,
+        "verdict": "观望"
+      },
+      {
+        "code": "688629",
+        "name": "华丰科技",
+        "price": 111.0,
+        "score": 38,
+        "verdict": "观望"
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "price": 1472.36,
+        "score": 72,
+        "verdict": "买入"
+      },
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "price": 36.93,
+        "score": 68,
+        "verdict": "观望"
+      },
+      {
+        "code": "300857",
+        "name": "协创数据",
+        "price": 138.41,
+        "score": 66,
+        "verdict": "观望"
+      },
+      {
+        "code": "603629",
+        "name": "利通电子",
+        "price": 62.35,
+        "score": 64,
+        "verdict": "观望"
+      }
+    ]
   }
 ]
