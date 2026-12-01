@@ -286,5 +286,53 @@
         "verdict": "观望"
       }
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "688825",
+        "name": "长鑫科技",
+        "price": 39.82,
+        "score": 68,
+        "verdict": "观望"
+      },
+      {
+        "code": "688778",
+        "name": "厦钨新能",
+        "price": 34.63,
+        "score": 62,
+        "verdict": "观望"
+      },
+      {
+        "code": "002741",
+        "name": "光华科技",
+        "price": 19.55,
+        "score": 45,
+        "verdict": "观望"
+      },
+      {
+        "code": "300007",
+        "name": "汉威科技",
+        "price": 43.94,
+        "score": 32,
+        "verdict": "卖出"
+      },
+      {
+        "code": "300459",
+        "name": "汤姆猫",
+        "price": 3.57,
+        "score": 28,
+        "verdict": "卖出"
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "price": 532.19,
+        "score": 78,
+        "verdict": "买入"
+      }
+    ]
   }
 ]
