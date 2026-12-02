@@ -334,5 +334,53 @@
         "verdict": "买入"
       }
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "601939",
+        "name": "建设银行",
+        "price": 12.24,
+        "score": 62,
+        "verdict": "观望"
+      },
+      {
+        "code": "601988",
+        "name": "中国银行",
+        "price": 7.16,
+        "score": 55,
+        "verdict": "观望"
+      },
+      {
+        "code": "300308",
+        "name": "中际旭创",
+        "price": 494.81,
+        "score": 58,
+        "verdict": "观望"
+      },
+      {
+        "code": "601169",
+        "name": "北京银行",
+        "price": 6.15,
+        "score": 66,
+        "verdict": "观望"
+      },
+      {
+        "code": "601916",
+        "name": "浙商银行",
+        "price": 3.01,
+        "score": 60,
+        "verdict": "观望"
+      },
+      {
+        "code": "300458",
+        "name": "全志科技",
+        "price": 27.6,
+        "score": 52,
+        "verdict": "观望"
+      }
+    ]
   }
 ]
