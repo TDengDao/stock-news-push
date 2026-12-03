@@ -382,5 +382,53 @@
         "verdict": "观望"
       }
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "300769",
+        "name": "德方纳米",
+        "price": 31.48,
+        "score": 68,
+        "verdict": "观望"
+      },
+      {
+        "code": "002261",
+        "name": "拓维信息",
+        "price": 30.7,
+        "score": 30,
+        "verdict": "卖出"
+      },
+      {
+        "code": "002841",
+        "name": "视源股份",
+        "price": 40.26,
+        "score": 72,
+        "verdict": "买入"
+      },
+      {
+        "code": "603517",
+        "name": "绝味食品",
+        "price": 10.0,
+        "score": 55,
+        "verdict": "观望"
+      },
+      {
+        "code": "001280",
+        "name": "中国铀业",
+        "price": 48.25,
+        "score": 42,
+        "verdict": "观望"
+      },
+      {
+        "code": "301310",
+        "name": "鑫宏业",
+        "price": 41.25,
+        "score": 40,
+        "verdict": "观望"
+      }
+    ]
   }
 ]
