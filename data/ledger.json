@@ -430,5 +430,32 @@
         "verdict": "观望"
       }
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "000962",
+        "name": "东方钽业",
+        "price": 37.72,
+        "score": 52,
+        "verdict": "观望"
+      },
+      {
+        "code": "688489",
+        "name": "三未信安",
+        "price": 41.34,
+        "score": 30,
+        "verdict": "卖出"
+      },
+      {
+        "code": "688027",
+        "name": "国盾量子",
+        "price": 413.06,
+        "score": 25,
+        "verdict": "卖出"
+      }
+    ]
   }
 ]
