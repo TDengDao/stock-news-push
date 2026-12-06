@@ -457,5 +457,46 @@
         "verdict": "卖出"
       }
     ]
+  },
+  {
+    "date": "2026-12-06",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "601108",
+        "name": "财通证券",
+        "price": 6.79,
+        "score": 62,
+        "verdict": "观望"
+      },
+      {
+        "code": "688788",
+        "name": "科思科技",
+        "price": 23.83,
+        "score": 30,
+        "verdict": "卖出"
+      },
+      {
+        "code": "301592",
+        "name": "六九一二",
+        "price": 83.1,
+        "score": 22,
+        "verdict": "卖出"
+      },
+      {
+        "code": "601169",
+        "name": "北京银行",
+        "price": 6.24,
+        "score": 72,
+        "verdict": "买入"
+      },
+      {
+        "code": "002086",
+        "name": "东方海洋",
+        "price": 4.91,
+        "score": 28,
+        "verdict": "卖出"
+      }
+    ]
   }
 ]
