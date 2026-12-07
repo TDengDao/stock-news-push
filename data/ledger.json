@@ -498,5 +498,25 @@
         "verdict": "卖出"
       }
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "600622",
+        "name": "光大嘉宝",
+        "price": 1.79,
+        "score": 28,
+        "verdict": "卖出"
+      },
+      {
+        "code": "002594",
+        "name": "比亚迪",
+        "price": 72.2,
+        "score": 62,
+        "verdict": "观望"
+      }
+    ]
   }
 ]
