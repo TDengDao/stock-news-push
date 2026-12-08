@@ -518,5 +518,53 @@
         "verdict": "观望"
       }
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "phase": "premarket",
+    "picks": [
+      {
+        "code": "002531",
+        "name": "天顺风能",
+        "price": 5.09,
+        "score": 52,
+        "verdict": "观望"
+      },
+      {
+        "code": "002439",
+        "name": "启明星辰",
+        "price": 15.05,
+        "score": 35,
+        "verdict": "观望"
+      },
+      {
+        "code": "688023",
+        "name": "安恒信息",
+        "price": 46.23,
+        "score": 28,
+        "verdict": "卖出"
+      },
+      {
+        "code": "300059",
+        "name": "东方财富",
+        "price": 18.24,
+        "score": 72,
+        "verdict": "买入"
+      },
+      {
+        "code": "600030",
+        "name": "中信证券",
+        "price": 25.36,
+        "score": 74,
+        "verdict": "买入"
+      },
+      {
+        "code": "301311",
+        "name": "昆船智能",
+        "price": 20.2,
+        "score": 30,
+        "verdict": "观望"
+      }
+    ]
   }
 ]
