@@ -1,0 +1,121 @@
+name: 股票分析（新）
+
+on:
+  schedule:
+    - cron: '25 1 * * *'   # 北京时间 09:25
+    - cron: '0 7 * * *'    # 北京时间 15:00
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '运行模式'
+        required: true
+        default: full
+        type: choice
+        options:
+          - full
+          - market-only
+          - stocks-only
+      force_run:
+        description: '强制运行（跳过交易日检查）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: daily-stock-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出 daily_stock_analysis（稳定版本 v3.36.0）
+        uses: actions/checkout@v4
+        with:
+          repository: ZhuLinsen/daily_stock_analysis
+          ref: v3.36.0
+          path: dsa
+          fetch-depth: 1
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: dsa/requirements.txt
+
+      - name: 安装依赖
+        working-directory: dsa
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 执行分析并推送
+        working-directory: dsa
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          SERVERCHAN3_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          STOCK_LIST: ${{ vars.STOCK_LIST }}
+          REPORT_TYPE: simple
+          REPORT_LANGUAGE: zh
+          MARKET_REVIEW_ENABLED: 'true'
+          SINGLE_STOCK_NOTIFY: 'false'
+          TRADING_DAY_CHECK_ENABLED: 'false'
+          NOTIFICATION_DEDUP_TTL_SECONDS: '0'
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "25 1 * * *" ]; then
+              MODE="stocks-only"
+            else
+              MODE="full"
+            fi
+          else
+            MODE="${{ github.event.inputs.mode || 'full' }}"
+          fi
+
+          FORCE_RUN=""
+          if [ "${{ github.event.inputs.force_run }}" = "true" ]; then
+            FORCE_RUN="--force-run"
+          fi
+
+          echo "运行模式: $MODE"
+          echo "自选股: $STOCK_LIST"
+          echo "北京时间: $(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S')"
+
+          if [ "$MODE" = "market-only" ]; then
+            python main.py --market-review $FORCE_RUN
+          elif [ "$MODE" = "stocks-only" ]; then
+            python main.py --no-market-review $FORCE_RUN
+          else
+            python main.py $FORCE_RUN
+          fi
+
+      - name: 上传报告产物
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsa-report-${{ github.run_number }}
+          path: |
+            dsa/reports/
+            dsa/logs/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: 失败告警（Server酱）
+        if: failure()
+        env:
+          SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+        run: |
+          if [ -z "$SENDKEY" ]; then
+            echo "未配置 Server酱 Key，跳过告警"
+            exit 0
+          fi
+          curl -fsS -X POST "https://sctapi.ftqq.com/${SENDKEY}.send" \
+            --data-urlencode "title=新日报任务失败" \
+            --data-urlencode "desp=运行链接: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            || true
