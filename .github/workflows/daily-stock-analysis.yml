@@ -44,6 +44,17 @@ jobs:
           /opt/dsa/venv/bin/python --version
           /opt/dsa/venv/bin/python -c "import akshare, efinance, pandas; print('deps OK')"
 
+      - name: 适配海外网络（放宽新浪行情兜底超时 30s→200s）
+        run: |
+          F=dsa/data_provider/akshare_fetcher.py
+          if [ -f "$F" ]; then
+            sed -i 's/^_AKSHARE_MARKET_STATS_CALL_TIMEOUT = 30.0/_AKSHARE_MARKET_STATS_CALL_TIMEOUT = 200.0/' "$F"
+            echo "patched:"
+            grep -n '_AKSHARE_MARKET_STATS_CALL_TIMEOUT = ' "$F" || true
+          else
+            echo "akshare_fetcher.py not found, skip"
+          fi
+
       - name: 执行分析并推送
         working-directory: dsa
         env:
