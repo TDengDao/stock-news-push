@@ -66,7 +66,9 @@ jobs:
       - name: 执行分析并推送
         working-directory: dsa
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENAI_API_KEY  :    ${{secrets.OPENAI_API_KEY}}
+          OPENAI_BASE_URL:  https://open.bigmodel.cn/api/paas/v4
+          OPENAI_MODEL:  glm-4-flash-250414
           SERVERCHAN3_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           STOCK_LIST: ${{ vars.STOCK_LIST }}
           REPORT_TYPE: simple
