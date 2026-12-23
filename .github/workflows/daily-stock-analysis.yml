@@ -22,6 +22,11 @@ on:
         required: false
         default: ''
         type: string
+      supplement:
+        description: '数据补充 markdown（香港服务器 AKShare 生成，信息整理、非投资建议）'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -100,6 +105,33 @@ jobs:
           else
             python main.py $FORCE_RUN
           fi
+
+      - name: 发送数据补充（Server酱）并并入报告产物
+        if: success() && inputs.supplement != ''
+        env:
+          SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          SUPPLEMENT: ${{ inputs.supplement }}
+        run: |
+          python - <<'PYEOF'
+          import os, glob, json, urllib.request, urllib.parse, datetime
+          supp = os.environ.get("SUPPLEMENT", "")
+          today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y%m%d")
+          os.makedirs("dsa/reports", exist_ok=True)
+          with open(f"dsa/reports/supplement_{today}.md", "w", encoding="utf-8") as f:
+              f.write(supp)
+          for fp in sorted(glob.glob("dsa/reports/report_*.md")):
+              with open(fp, "a", encoding="utf-8") as f:
+                  f.write("\n\n---\n\n" + supp)
+          key = os.environ.get("SENDKEY", "")
+          if not key:
+              raise SystemExit("未配置 Server酱 Key，数据补充未发送")
+          data = urllib.parse.urlencode({"title": "📎 股票数据补充（信息整理、非投资建议）", "desp": supp}).encode()
+          req = urllib.request.Request(f"https://sctapi.ftqq.com/{key}.send", data=data)
+          resp = json.load(urllib.request.urlopen(req, timeout=30))
+          print("ServerChan supplement resp code:", resp.get("code"))
+          if resp.get("code") != 0:
+              raise SystemExit(f"Server酱数据补充发送失败: {resp}")
+          PYEOF
 
       - name: 上传报告产物
         if: always()
