@@ -82,6 +82,8 @@ jobs:
           SERVERCHAN3_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           STOCK_LIST: ${{ inputs.stock_list || vars.STOCK_LIST }}
           REPORT_TYPE: simple
+          MAX_WORKERS: '2'
+          ANALYSIS_DELAY: '5'
           REPORT_LANGUAGE: zh
           MARKET_REVIEW_ENABLED: 'true'
           SINGLE_STOCK_NOTIFY: 'false'
@@ -107,7 +109,7 @@ jobs:
           fi
 
       - name: 发送数据补充（Server酱）并并入报告产物
-        if: success() && inputs.supplement != ''
+        if: always() && inputs.supplement != ''
         env:
           SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           SUPPLEMENT: ${{ inputs.supplement }}
