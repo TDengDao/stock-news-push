@@ -17,6 +17,11 @@ on:
         required: false
         default: false
         type: boolean
+      stock_list:
+        description: '今日候选观察名单（逗号分隔代码，信息整理、非投资建议；为空回退 vars.STOCK_LIST）'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -70,7 +75,7 @@ jobs:
           OPENAI_BASE_URL:  https://open.bigmodel.cn/api/paas/v4
           OPENAI_MODEL:  glm-4-flash-250414
           SERVERCHAN3_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
-          STOCK_LIST: ${{ vars.STOCK_LIST }}
+          STOCK_LIST: ${{ inputs.stock_list || vars.STOCK_LIST }}
           REPORT_TYPE: simple
           REPORT_LANGUAGE: zh
           MARKET_REVIEW_ENABLED: 'true'
@@ -85,7 +90,7 @@ jobs:
           fi
 
           echo "运行模式: $MODE"
-          echo "自选股: $STOCK_LIST"
+          echo "今日候选观察名单（信息整理、非投资建议，追高有风险）: $STOCK_LIST"
           echo "北京时间: $(TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S')"
 
           if [ "$MODE" = "market-only" ]; then
